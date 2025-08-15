@@ -7,11 +7,7 @@ const Header = () => {
   return (
     <header className={s.header}>
       {/* Move to the trapezoid thing. */}
-      {/* <img
-        src="/images/downtou-logo.png"
-        alt="down to u logo"
-        className={s.logo1}
-      /> */}
+
       <img
         src="/images/weare-logo.png"
         alt="we are a building-u blog"

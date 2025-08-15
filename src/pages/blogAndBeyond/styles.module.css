@@ -5,7 +5,7 @@
   background-position: center center;
   background-color: #008dd2;
   height: 100vh;
-  /* overflow: hidden; */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -14,7 +14,7 @@
   flex: 1;
   display: flex;
   flex-direction: row;
-  position: relative;
+  /* position: relative; */
 }
 
 
@@ -31,138 +31,102 @@
 }
 
 .mole {
-  max-width: 50%;   
+  max-width: 60%;
   height: auto;
+transform: translate(-3vw, -13vh);
 }
 
 
 /* Header */
-.container .header {
-  position: relative;
+.header {
   background-color: var(--c-magenta);
-  height: 16%;
+  height: 16vh !important;
+  min-height: 16vh;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  color: var(--c-heading-w);
-  font-size: 2vw;
-  font-weight: bold;
+  justify-content: center;
+    position: relative; 
   padding: 0 2vw;
   box-sizing: border-box;
 }
 
-.container .header .logo1,
-.container .header .logo2,
-.container .header .logo3,
-.container .header .logo4,
-.container .header .logo5 {
+.header > div {
   position: absolute;
-  transform: translateY(-50%);
-  z-index: 1;
-  max-width: 100%;
+  right: 3%;
+  display: flex;
+  align-items: center;
+  gap: 10%;
 }
 
-.container .header .logo1 {
-  margin-left: 1vw;
-  margin-top: 45vh;
-  width: 20%;
-  max-width: 100%;
-  height: auto;
-}
-
-/* go back */
-.container .header .logo2 {
-  left: 82vw;
-  top: 8.5vh;
+/* go back & sign up*/
+.logo2, .logo3 {
   height: 11vh;
   width: auto;
 }
 
-/* sign up */
-.container .header .logo3 {
-  left: 91vw;
-  top: 8vh;
-  height: 16vh;
-  width: auto;
-}
-
 /* we are */
-.container .header .logo4 {
-  left: 25vw;
-  top: 50%;
+.logo4 {
   height: 10.5vh;
   width: auto;
+  transform: translateX(-65%);
 }
 
-.container main {
-  padding-inline: 2rem;
+.aside {
+  position: relative;
+    display: flex;
+  flex-direction: column;
+
 }
-
-
 
 /* Trapezoid */
-.container main .trapezoid {
+.trapezoid {
   position: absolute;
-  bottom: 0;
-  left: 0%;
   width:35vw;
-  height: 0;
   border-top: 84.1vh solid #EF7F1A;
   border-right: 10vw solid transparent;
+  z-index: 1;
 }
 
-/* Side text */
-.sideTextSmall {
-  position: absolute;
-  font-size: 2vw;
-  top: 45vh;
-  left: 2vw;
-  transform: translateY(-50%);
-  color: white;
-  padding: 0 2vw;
-  font-family: var(--heading-font1);
-  line-height: 1;
+.logo1 {
+  width: max(21vw, 30vh); /* pick the larger dimension */
+  height: auto;
+  transform: translate(5vw, -13vh);
+  z-index: 1;
 }
 
-.sideTextLarge {
-  margin-top: 20px;
-  position: absolute;
+.categoryList {
   top: 65vh;
-  left: 2vw;
   font-size: 3vw;
-  transform: translateY(-50%);
+  transform: translateY(-70%);
   color: white;
   padding: 0 2vw;
   font-family: var(--heading-font1);
   line-height: 0.9;
+  list-style: none;
+  z-index: 3;
+  margin-top: 40%
 }
 
-.container hr {
-  border: none;
-  border-top: 0.2vw solid white;
-  width: 25vw;
-  margin: 20px 0;
-  margin-top: 0;
+/* Side text */
+.sideTextSmall {
+  font-size: 2vw;
+  transform: translateY(-40%);
+  line-height: 1;
+  padding-bottom: 0.5rem;
+  border-bottom: 4px solid white;
 }
 
-/* Add vertical white line behind the scrollbar */
-.scrollArea::before {
-  content: "";
-  position: absolute;
-  margin-left: 98.7%;
-  width: 2px;
-  background: white;
-  z-index: 0; /* Place the line behind the scrollbar */
-}
 
 /* Scrollable area adjustments */
 .container main :global(.scrollArea) {
   position: absolute;
   left: 40vw;
-  top: calc(20vh + 10px);
+  top: 20vh;
+  height: 80%;
   width: 40vw;
   bottom: 2%;
   border-radius: 15px;
+  z-index: 1;
 }
 
 /* Content blocks */
@@ -237,4 +201,23 @@
 
 .scrollAreaFixedHeight {
   height: 60vh; /* or 400px, or whatever works */
+}
+
+.blogExcerpt {
+  position: relative;
+  line-height: 1.5;
+  transition: max-height 220ms ease;
+}
+
+.collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4; /* number of lines */
+  overflow: hidden;
+  max-height: 6.2em; /* ~4 lines x 1.55em; tweak to your font */
+}
+
+.expanded {
+  display: block;
+  max-height: 9999px;
 }
