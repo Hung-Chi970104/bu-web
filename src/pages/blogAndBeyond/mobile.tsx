@@ -1,5 +1,6 @@
 import { useState } from "react"
-import "./styles.module.css"
+import "./mobile.css"
+import ScrollArea from "./scroll-area"
 
 type ViewState = "blog02" | "blog03" | "blog04"
 
@@ -127,7 +128,7 @@ export default function BlogBeyond() {
         {/* Logo and Back Button */}
         <div className="top-section">
           <div className="logo-container">
-            <img src="/images/downtou-logo.png" alt="Down to 4" className="logo-image" />
+            <img src="/images/downtou-logo.png" alt="Down to 4" width={180} height={120} className="logo-image" />
           </div>
           <button onClick={handleBackClick} className="back-button">
             Back
@@ -184,14 +185,16 @@ export default function BlogBeyond() {
 
         {/* Blog04 View - Full Post */}
         {currentView === "blog04" && selectedPost && (
-          <div className="full-post">
-            <h1 className="full-post-title">{selectedPost.title}</h1>
-            <p className="full-post-date">{selectedPost.date}</p>
-            <div className="full-post-authors">
-              <p>By {selectedPost.authors.join(", ")}</p>
+          <ScrollArea className="full-post-scroll-container">
+            <div className="full-post">
+              <h1 className="full-post-title">{selectedPost.title}</h1>
+              <p className="full-post-date">{selectedPost.date}</p>
+              <div className="full-post-authors">
+                <p>By {selectedPost.authors.join(", ")}</p>
+              </div>
+              <div className="full-post-content">{selectedPost.fullContent}</div>
             </div>
-            <div className="full-post-content">{selectedPost.fullContent}</div>
-          </div>
+          </ScrollArea>
         )}
       </main>
 

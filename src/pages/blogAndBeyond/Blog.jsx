@@ -16,9 +16,8 @@ function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-US", options);
 }
 
-export default function Blog() {
+export default function Blog({ setIsExpanded }) {
 
-  const [expanded, setExpanded] = useState({});
   const filterData = (setData, category) => {
     console.log("category", category);
 
@@ -76,7 +75,6 @@ export default function Blog() {
       <div className={s.mainContent}>
         <ScrollArea className={s.content}>
           {data.blogs.map((item) => (
-
             <div key={item.id} className={s.blogCard}>
               <div className={s.blogHeader}>
                 <h2 className={s.blogTitle}>{item.title.toUpperCase()}</h2>
@@ -85,24 +83,24 @@ export default function Blog() {
                 </span>
               </div>
               <p className={s.blogAuthor}>By {item.author}</p>
-              <p className={`${s.blogExcerpt} ${expanded[item.id] ? s.expanded : s.collapsed}`}>
+
+              <p className={`${s.blogExcerpt}  ${s.collapsed}`}>
                 We do our best to do our part. We haul our compost bins to the
                 town recycling centre, we clear our email inboxes so they take
                 up less space, and we wash plastic containers before recycling
                 them. We understand that there are wildfires and melting ice and
                 dying animals, which is why we alter our daily habits in hopes of making a difference, however small. We bike instead of drive when we can, choose reusable over disposable, and support companies with sustainable practices. These changes may seem insignificant on their own, but together, they are part of a collective effort to slow the damage and protect the only home we have.
+
               </p>
               <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#"
                 className={s.readMore}
                 onClick={(e) => {
-                  e.preventDefault(); // ALWAYS prevent navigation
-                  setExpanded((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
+                  e.preventDefault();
+                  setIsExpanded(item.id);
                 }}
               >
-                {expanded[item.id] ? "Show Less" : "Read More"}
+                Read More
               </a>
             </div>
           ))}
